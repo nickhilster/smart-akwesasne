@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Akwesasne | Nikhil Khedkar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #4fa843;
+      --green-dark: #3d8c33;
+      --yellow: #e8d84a;
+      --black: #1a1a1a;
+      --white: #ffffff;
+      --gray-light: #f5f5f5;
+      --max-w: 1100px;
+      --pad: 0 80px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: var(--black);
+      background: var(--white);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      border-bottom: 2px solid var(--black);
+    }
+
+    .nav-logo {
+      width: 72px;
+      height: 72px;
+      border: 2px solid var(--black);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .nav-logo svg {
+      width: 38px;
+      height: 38px;
+      opacity: 0.55;
+    }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      color: var(--yellow);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-link:hover { text-decoration: underline; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--green);
+      padding: 80px 60px 100px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 6vw, 82px);
+      font-weight: 500;
+      color: var(--black);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 28px;
+    }
+
+    .hero .subtitle {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--black);
+      line-height: 1.7;
+      max-width: 780px;
+      margin: 0 auto 60px;
+    }
+
+    /* ── DESIGN BRIEF BOX ── */
+    .brief-box {
+      border: 2px solid var(--white);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 50px;
+      text-align: left;
+    }
+
+    .brief-box .brief-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: 0.1em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 40px;
+      color: var(--white);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .brief-grid .label {
+      font-weight: 500;
+    }
+
+    .brief-objective {
+      color: var(--white);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .brief-link {
+      color: var(--white);
+      font-size: 15px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── SECTION BASE ── */
+    .section {
+      padding: 90px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-green {
+      background: var(--green);
+      max-width: 100%;
+      padding: 90px 0;
+    }
+
+    .section-green .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+
+    .section-white {
+      background: var(--white);
+      max-width: 100%;
+      padding: 90px 0;
+    }
+
+    .section-white .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+
+    .section-label {
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      margin-bottom: 24px;
+      color: var(--black);
+    }
+
+    .section-label.on-green {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .section-body {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--black);
+      max-width: 820px;
+    }
+
+    .section-body.on-green {
+      color: var(--white);
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--black);
+      max-width: 820px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading.on-green {
+      color: var(--white);
+    }
+
+    /* ── CONTRIBUTIONS ── */
+    .contributions-text {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--white);
+      max-width: 760px;
+    }
+
+    /* ── QUOTE ── */
+    .quote-block {
+      border-left: 3px solid var(--white);
+      padding: 16px 28px;
+      margin: 40px 0;
+      max-width: 700px;
+    }
+
+    .quote-block p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    .quote-block cite {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      font-style: normal;
+    }
+
+    /* ── IMAGE PLACEHOLDER ── */
+    .img-placeholder {
+      background: #d4e8d0;
+      border: 2px dashed #8ab885;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5a8a55;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .img-placeholder.on-white {
+      background: #e8f0e7;
+      border-color: #a8c8a4;
+      color: #4a7a45;
+    }
+
+    /* ── TWO COL LAYOUT ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .two-col.reverse { direction: rtl; }
+    .two-col.reverse > * { direction: ltr; }
+
+    /* ── CAROUSEL ── */
+    .carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s ease;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .carousel-btn {
+      background: none;
+      border: 1px solid var(--black);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .carousel-btn:hover { background: var(--black); color: var(--white); }
+
+    .carousel-btn.on-green {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .carousel-btn.on-green:hover { background: var(--white); color: var(--black); }
+
+    .carousel-counter {
+      font-size: 14px;
+      color: var(--black);
+      font-weight: 400;
+    }
+
+    .carousel-counter.on-green { color: var(--white); }
+
+    /* ── VIDEO ── */
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #111;
+      border-radius: 2px;
+    }
+
+    .video-wrap iframe,
+    .video-wrap video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(0,0,0,0.12);
+      margin: 0;
+    }
+
+    .divider.on-green {
+      border-top-color: rgba(255,255,255,0.25);
+    }
+
+    /* ── LINK ── */
+    a.text-link {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── PHASE TAG ── */
+    .phase-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--black);
+      padding: 4px 12px;
+      margin-bottom: 20px;
+      border-radius: 2px;
+    }
+
+    .phase-tag.on-green {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    /* ── DELIVERABLES GRID ── */
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .deliverable-item h3 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: var(--black);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 24px; }
+      .hero { padding: 60px 24px 80px; }
+      .brief-box { padding: 28px 24px; }
+      .brief-grid { grid-template-columns: 1fr; }
+      .section-green .section-inner,
+      .section-white .section-inner { padding: 0 24px; }
+      .section { padding: 60px 24px; }
+      .two-col { grid-template-columns: 1fr; gap: 32px; }
+      .two-col.reverse { direction: ltr; }
+      .deliverables-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="../" class="nav-logo" aria-label="Home">
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 6L10 28L20 20L20 32L24 28L24 14L30 14L10 6Z" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </a>
+    <a href="../portfolio" class="nav-link">Portfolio</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Smart Akwesasne</h1>
+    <p class="subtitle">
+      Winner at the 15th Annual International Design Charette organized by IwB<br>
+      (Institute Without Boundaries)
+    </p>
+
+    <div class="brief-box">
+      <p class="brief-title">DESIGN BRIEF</p>
+      <div class="brief-grid">
+        <div><span class="label">Small-sized Community</span></div>
+        <div></div>
+        <div><span class="label">Category:</span> Health + Tech</div>
+        <div><span class="label">Values:</span> Accessibility, Collaboration, Inclusion</div>
+        <div><span class="label">Budget:</span> $5 Million</div>
+        <div></div>
+      </div>
+      <p class="brief-objective">
+        <strong>Objective:</strong> Design a solution that reduces the prevalence of diabetes in Akwesasne to the rate of the Canadian average by using technology to improve the quality of life for indigenous people while emphasizing values of openness, integration, and collaboration.
+      </p>
+      <a href="#" class="brief-link">Click here to view the detailed Design Brief →</a>
+    </div>
+  </section>
+
+  <!-- KEY CONTRIBUTIONS -->
+  <div class="section-green">
+    <div class="section-inner">
+      <p class="section-label on-green">My Key Contributions</p>
+      <p class="contributions-text">
+        Leading the Team, UX Research, Creating/Approving Designs, Media &amp; Animation Management, Budgeting, and Design for the Ecosystem
+      </p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- DESIGN QUESTION -->
+  <div class="section-white">
+    <div class="section-inner">
+      <p class="section-label">Design Question</p>
+      <h2 class="section-heading">
+        How might we build on ancestral and traditional knowledge while simultaneously adopting current technology, in order to reduce the prevalence of diabetes in Akwesasne and bring it closer to the Canadian average?
+      </h2>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- PRIMARY RESEARCH -->
+  <div class="section-green">
+    <div class="section-inner">
+      <p class="section-label on-green">Primary Research — Site Specific</p>
+      <div class="two-col">
+        <div>
+          <p class="section-body on-green" style="margin-bottom: 24px;">
+            The team visited the Native Canadian Center of Toronto for our primary research. The manager of the Center — Eric Johnson — conducted a presentation in the 'Talking Room'. His presentation revolved around the history of Indigenous population in Canada and their historic relationship with the British and French colonizers and later with the Government of Canada.
+          </p>
+          <p class="section-body on-green" style="margin-bottom: 24px;">
+            He followed that grim and grounding talk with a Sacred Indigenous Cultural Song full of Hope and Light. Songs are very, very important to the indigenous community. These sacred songs and their cultural food habits have acted as the medium for transfer of knowledge and culture for over a millennium.
+          </p>
+          <p class="section-body on-green" style="margin-bottom: 24px;">
+            Although Eric didn't speak directly about the high rate of diabetes in the Akwesasne community, he spoke about the reasons for deterioration of standards for health &amp; wellness. Few of the major factors causing this deterioration are history of colonization, change in lifestyle, change in hunting/cooking/eating habits, lack of access to education, lack of access to healthy food, climate change disrupting their relationship with the land and the wildlife.
+          </p>
+          <div class="quote-block">
+            <p>"When I die I go to a place where time can't follow me."</p>
+            <cite>— Indigenous Song</cite>
+          </div>
+          <p style="margin-top: 24px;">
+            <a href="#" class="text-link on-green" style="color: rgba(255,255,255,0.85); font-size: 15px;">
+              If you'd like to read the complete Publication Document with the Primary &amp; Secondary Research, please click here →
+            </a>
+          </p>
+        </div>
+        <div>
+          <div class="img-placeholder" style="height: 480px;">Image — Site Visit / Research</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- PROCESS -->
+  <div class="section-white">
+    <div class="section-inner">
+      <p class="section-label">Process</p>
+      <div class="two-col">
+        <div>
+          <p class="section-body" style="margin-bottom: 20px;">
+            While ideating for the app, I introduced the idea of going more extensive than just the app, considering the $5 million for the project. Initially, it was tough to get the team on board with that idea, but eventually I was able to convince the rest of the team that it was possible in the stipulated time.
+          </p>
+          <p class="section-body" style="margin-bottom: 20px;">
+            So, we started to develop ideas for creating a self-sustaining ecosystem within which the app would function. While working on the app, we were also working out the design for the ecosystem.
+          </p>
+          <p class="section-body">
+            Because of the time constraint we were dealing with, it was imperative to run the processes simultaneously. In addition, we were making streamlined adjustments to the app as the design system evolved. It was a very agile process that kept the team engaged interpersonally and with the project.
+          </p>
+        </div>
+        <div>
+          <div class="img-placeholder on-white" style="height: 380px;">Image — Process / Sketches</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- RESEARCH SUMMARY -->
+  <div class="section-green">
+    <div class="section-inner">
+      <p class="section-label on-green">Research Summary</p>
+      <p class="section-body on-green" style="margin-bottom: 40px;">
+        Based on our team's research we concluded the following. <a href="#" class="text-link" style="color: rgba(255,255,255,0.8);">Click here to read the research document →</a>
+      </p>
+      <div class="img-placeholder" style="height: 400px; max-width: 900px;">Image — Research Summary / Diagram</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- USER PERSONAS -->
+  <div class="section-white">
+    <div class="section-inner">
+      <p class="section-label">User Personas</p>
+      <p class="section-body" style="margin-bottom: 40px;">
+        While ideating for the user personas, we needed to understand the market audience accurately since the product we were developing targeted a particular demographic. Furthermore, that demographic had variations in all ages, genders, lifestyles and eating habits. Therefore, we wanted to keep the count of User Personas to a minimum while also covering all our bases.
+      </p>
+
+      <div class="carousel-wrap" id="personas-carousel">
+        <div class="carousel-track" id="personas-track">
+          <div class="carousel-slide">
+            <div class="img-placeholder on-white" style="height: 500px;">Persona 1 — Placeholder Image</div>
+          </div>
+          <div class="carousel-slide">
+            <div class="img-placeholder on-white" style="height: 500px;">Persona 2 — Placeholder Image</div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="moveCarousel('personas', -1)" aria-label="Previous">&#8592;</button>
+        <button class="carousel-btn" onclick="moveCarousel('personas', 1)" aria-label="Next">&#8594;</button>
+        <span class="carousel-counter" id="personas-counter">1 / 2</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- DESIGN SOLUTION -->
+  <div class="section-green">
+    <div class="section-inner">
+      <p class="section-label on-green">Design Solution</p>
+      <h2 class="section-heading on-green" style="margin-bottom: 28px;">
+        A prevention &amp; management system rooted in tradition, providing tools for self-dependence, traditional education, and profitability.
+      </h2>
+      <p class="section-body on-green">
+        Based on our research, we concluded that numerous factors contributed to the high rate of diabetes in the community. We would have to target all those issues to invent a theoretical solution to overcome that problem. Many factors and vectors were considered before we finalized the solution we wanted to investigate and develop.
+      </p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- PHASE 1 -->
+  <div class="section-white">
+    <div class="section-inner">
+      <span class="phase-tag">Phase 1</span>
+      <div class="two-col">
+        <div>
+          <p class="section-body" style="margin-bottom: 20px;">
+            The autonomous system consisted of:
+          </p>
+          <ul style="font-size: 16px; line-height: 2; padding-left: 20px; color: var(--black);">
+            <li>A <strong>Greenhouse</strong> managed by members of the community</li>
+            <li>A <strong>Delivery system</strong> also comprising members of the community</li>
+            <li>A <strong>mobile/desktop app</strong></li>
+            <li>A <strong>database of recipes and user profiles</strong> that builds over time, also acting as a database for the app</li>
+          </ul>
+        </div>
+        <div>
+          <div class="img-placeholder on-white" style="height: 420px;">Image — Phase 1 Ecosystem Diagram</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- BRANDING & PACKAGING -->
+  <div class="section-green">
+    <div class="section-inner">
+      <p class="section-label on-green">Branding &amp; Packaging</p>
+      <div class="two-col">
+        <div>
+          <p class="section-body on-green">
+            It was vital to keep it simple for the packaging as the product was eco-friendly. The branding was more geared towards 'clean &amp; green' while the food itself provided the colours.
+          </p>
+        </div>
+        <div>
+          <div class="carousel-wrap" id="branding-carousel">
+            <div class="carousel-track" id="branding-track">
+              <div class="carousel-slide">
+                <div class="img-placeholder" style="height: 380px;">Branding — Image 1</div>
+              </div>
+              <div class="carousel-slide">
+                <div class="img-placeholder" style="height: 380px;">Branding — Image 2</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn on-green" onclick="moveCarousel('branding', -1)" aria-label="Previous">&#8592;</button>
+            <button class="carousel-btn on-green" onclick="moveCarousel('branding', 1)" aria-label="Next">&#8594;</button>
+            <span class="carousel-counter on-green" id="branding-counter">1 / 2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- USER JOURNEY + PERSONAS -->
+  <div class="section-white">
+    <div class="section-inner">
+      <p class="section-label">User Journey + Personas</p>
+
+      <div style="margin-bottom: 48px;">
+        <div class="carousel-wrap" id="journey-carousel">
+          <div class="carousel-track" id="journey-track">
+            <div class="carousel-slide">
+              <div class="img-placeholder on-white" style="height: 480px;">User Journey Map — Image 1</div>
+            </div>
+            <div class="carousel-slide">
+              <div class="img-placeholder on-white" style="height: 480px;">User Journey Map — Image 2</div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" onclick="moveCarousel('journey', -1)" aria-label="Previous">&#8592;</button>
+          <button class="carousel-btn" onclick="moveCarousel('journey', 1)" aria-label="Next">&#8594;</button>
+          <span class="carousel-counter" id="journey-counter">1 / 2</span>
+        </div>
+      </div>
+
+      <div class="carousel-wrap" id="journey2-carousel">
+        <div class="carousel-track" id="journey2-track">
+          <div class="carousel-slide">
+            <div class="img-placeholder on-white" style="height: 480px;">Persona Detail — Image 1</div>
+          </div>
+          <div class="carousel-slide">
+            <div class="img-placeholder on-white" style="height: 480px;">Persona Detail — Image 2</div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="moveCarousel('journey2', -1)" aria-label="Previous">&#8592;</button>
+        <button class="carousel-btn" onclick="moveCarousel('journey2', 1)" aria-label="Next">&#8594;</button>
+        <span class="carousel-counter" id="journey2-counter">1 / 2</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- PHASE 1+2+3 -->
+  <div class="section-green">
+    <div class="section-inner">
+      <span class="phase-tag on-green">Phase 1 + 2 + 3</span>
+      <div class="img-placeholder" style="height: 500px; max-width: 100%; margin-top: 20px;">Image — Full Ecosystem Overview (Phase 1+2+3)</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- FINAL DELIVERABLES -->
+  <div class="section-white">
+    <div class="section-inner">
+      <p class="section-label">Final Deliverables</p>
+      <p class="section-body" style="margin-bottom: 40px;">
+        Since we had come up with a self-sustaining ecosystem of food supply assisted by the app, we had more than one deliverable. Along with the prototype for the app and a brand design, we also had to provide a visual representation of how the system worked, as it was then explained in the 30-minute presentation.
+      </p>
+
+      <div class="deliverables-grid">
+        <div class="deliverable-item">
+          <h3>App Prototype × Live Your</h3>
+          <div class="video-wrap">
+            <div class="video-placeholder">Replace with video embed</div>
+            <!-- Replace with: <iframe src="YOUR_VIDEO_URL" frameborder="0" allowfullscreen></iframe> -->
+          </div>
+        </div>
+        <div class="deliverable-item">
+          <h3>Logo Design &amp; Animation</h3>
+          <div class="img-placeholder on-white" style="height: 320px;">Logo / Animation Placeholder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const carousels = {};
+
+    function initCarousel(id, total) {
+      carousels[id] = { current: 0, total };
+    }
+
+    function moveCarousel(id, dir) {
+      const c = carousels[id];
+      if (!c) return;
+      c.current = (c.current + dir + c.total) % c.total;
+      const track = document.getElementById(id + '-track');
+      if (track) track.style.transform = `translateX(-${c.current * 100}%)`;
+      const counter = document.getElementById(id + '-counter');
+      if (counter) counter.textContent = `${c.current + 1} / ${c.total}`;
+    }
+
+    initCarousel('personas', 2);
+    initCarousel('branding', 2);
+    initCarousel('journey', 2);
+    initCarousel('journey2', 2);
+  </script>
+
+</body>
+</html>
